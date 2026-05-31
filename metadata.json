@@ -1,0 +1,6 @@
+{
+  "name": "LyricDrop",
+  "description": "Convert timestamped lyrics (LRC) into social-media-ready lyric videos and dynamic slides with custom Brat-style typography, live previews, and high-quality exports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
