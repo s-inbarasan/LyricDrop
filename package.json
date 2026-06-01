@@ -1,7 +1,8 @@
 {
-  "name": "react-example",
-  "private": true,
-  "version": "0.0.0",
+  "name": "lyricdrop",
+  "private": false,
+  "description": "Create lyric videos and lyric slides from timestamped lyrics directly in your browser",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
