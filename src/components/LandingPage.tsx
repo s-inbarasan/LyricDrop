@@ -1,14 +1,12 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Play, Download, Settings, Image as ImageIcon, FileText, ChevronRight, Zap, Monitor, Type, Layers, Frame, Search } from 'lucide-react';
+import { SEO } from './SEO';
 
 export function LandingPage() {
-  useEffect(() => {
-    document.title = 'LyricDrop – Create Lyric Videos From Timestamped Lyrics';
-  }, []);
-
   return (
     <div className="min-h-screen bg-[#E5E5E5] text-black flex flex-col font-sans selection:bg-black selection:text-brat">
+      <SEO />
       {/* Header */}
       <header className="sticky top-0 z-50 border-b-2 border-black bg-brat py-3 px-4 md:px-6 shadow-[0_4px_0_0_rgba(0,0,0,1)] flex items-center justify-between">
         <div className="flex items-center gap-3">

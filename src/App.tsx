@@ -14,6 +14,7 @@ import { PreviewPlayer } from './components/PreviewPlayer';
 import { CreatorMode, StyleSettings, LyricLine } from './types';
 import { parseLRC, formatTime } from './utils/lrcParser';
 import { Sliders, HelpCircle, Music } from 'lucide-react';
+import { SEO } from './components/SEO';
 
 const DEFAULT_LRC_CONTENT = `[ar:Charli]
 [ti:360]
@@ -41,7 +42,6 @@ function StudioPage() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = 'Editor – LyricDrop';
   }, []);
 
   const [settings, setSettings] = useState<StyleSettings>({
@@ -89,6 +89,7 @@ function StudioPage() {
 
   return (
     <div className="min-h-screen bg-[#E5E5E5] text-black flex flex-col font-sans selection:bg-black selection:text-brat">
+      <SEO title="Editor" path="/editor" />
       <Header mode={mode} setMode={setMode} />
 
       <main className="flex-1 max-w-7xl mx-auto w-full px-4 py-8 md:px-6">
