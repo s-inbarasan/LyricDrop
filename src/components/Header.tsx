@@ -5,21 +5,22 @@
 
 import { Flame, Music } from 'lucide-react';
 import { CreatorMode } from '../types';
+import { useNavigate } from 'react-router-dom';
 
 interface HeaderProps {
   mode: CreatorMode;
   setMode: (mode: CreatorMode) => void;
-  onGoToLanding?: () => void;
 }
 
-export function Header({ mode, setMode, onGoToLanding }: HeaderProps) {
+export function Header({ mode, setMode }: HeaderProps) {
+  const navigate = useNavigate();
   return (
     <header className="border-b-2 border-black bg-white px-6 py-4 z-10">
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 sm:flex-row">
         {/* Logo and Branding */}
         <div 
-          className={`flex items-center gap-3 ${onGoToLanding ? 'cursor-pointer' : ''}`}
-          onClick={onGoToLanding}
+          className="flex items-center gap-3 cursor-pointer"
+          onClick={() => navigate('/')}
         >
           <div className="flex h-9 w-9 rotate-12 items-center justify-center border-2 border-black bg-brat text-black font-black text-lg shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] select-none">
             L

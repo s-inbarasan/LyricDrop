@@ -1,11 +1,12 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { Play, Download, Settings, Image as ImageIcon, FileText, ChevronRight, Zap, Monitor, Type, Layers, Frame, Search } from 'lucide-react';
 
-interface LandingPageProps {
-  onLaunch: () => void;
-}
+export function LandingPage() {
+  useEffect(() => {
+    document.title = 'LyricDrop – Create Lyric Videos From Timestamped Lyrics';
+  }, []);
 
-export function LandingPage({ onLaunch }: LandingPageProps) {
   return (
     <div className="min-h-screen bg-[#E5E5E5] text-black flex flex-col font-sans selection:bg-black selection:text-brat">
       {/* Header */}
@@ -18,12 +19,12 @@ export function LandingPage({ onLaunch }: LandingPageProps) {
             Lyric<span className="text-zinc-700">Drop</span>
           </span>
         </div>
-        <button
-          onClick={onLaunch}
+        <Link
+          to="/editor"
           className="text-xs font-black uppercase text-white bg-black px-4 py-2 hover:bg-zinc-800 transition-colors border-2 border-black shadow-[2px_2px_0px_0px_rgba(255,255,255,1)]"
         >
           Editor
-        </button>
+        </Link>
       </header>
 
       <main className="flex-1 w-full max-w-5xl mx-auto px-4 py-12 md:py-24 space-y-24">
@@ -40,13 +41,13 @@ export function LandingPage({ onLaunch }: LandingPageProps) {
             Upload an LRC file or paste timestamped lyrics, customize the design, and export videos or image slides in seconds.
           </p>
           <div className="pt-6">
-            <button
-              onClick={onLaunch}
+            <Link
+              to="/editor"
               className="group inline-flex items-center justify-center gap-3 bg-black text-brat px-8 py-4 text-lg font-black uppercase tracking-widest border-4 border-black hover:bg-brat hover:text-black transition-all shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] active:translate-x-[8px] active:translate-y-[8px] active:shadow-none"
             >
               Get Started
               <ChevronRight className="h-6 w-6 stroke-[3]" />
-            </button>
+            </Link>
           </div>
         </section>
 
@@ -217,13 +218,13 @@ export function LandingPage({ onLaunch }: LandingPageProps) {
           <p className="text-sm md:text-base font-mono font-bold uppercase text-zinc-900 mb-8 max-w-lg mx-auto">
             Create lyric videos and slides from timestamped lyrics in seconds.
           </p>
-          <button
-            onClick={onLaunch}
+          <Link
+            to="/editor"
             className="group inline-flex items-center justify-center gap-3 bg-black text-brat px-8 py-4 text-lg font-black uppercase tracking-widest border-4 border-black transition-all hover:bg-white hover:text-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] active:translate-x-[6px] active:translate-y-[6px] active:shadow-none"
           >
             Launch LyricDrop
             <ChevronRight className="h-6 w-6 stroke-[3]" />
-          </button>
+          </Link>
         </section>
 
       </main>
@@ -244,7 +245,7 @@ export function LandingPage({ onLaunch }: LandingPageProps) {
           </p>
         </div>
         <div className="flex gap-6 text-xs font-mono font-bold uppercase">
-          <button onClick={onLaunch} className="hover:underline hover:text-brat decoration-2 underline-offset-4">Launch App</button>
+          <Link to="/editor" className="hover:underline hover:text-brat decoration-2 underline-offset-4">Launch App</Link>
           <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="hover:underline hover:text-brat decoration-2 underline-offset-4">How It Works</button>
         </div>
       </footer>

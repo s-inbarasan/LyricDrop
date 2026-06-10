@@ -23,7 +23,7 @@ interface SearchResult {
 }
 
 export function LRCEntryPanel({ lrcText, onChange, onFileUpload }: LRCEntryPanelProps) {
-  const [activeTab, setActiveTab] = useState<'search' | 'paste' | 'upload'>('search');
+  const [activeTab, setActiveTab] = useState<'search' | 'paste' | 'upload' | null>(null);
   const [dragActive, setDragActive] = useState(false);
   const [successMsg, setSuccessMsg] = useState('');
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -145,7 +145,7 @@ export function LRCEntryPanel({ lrcText, onChange, onFileUpload }: LRCEntryPanel
       </div>
 
       {/* Navigation Tabs */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-6">
+      <div className={`grid grid-cols-1 sm:grid-cols-3 gap-2 ${activeTab ? 'mb-6' : 'mb-0'}`}>
         <button
           onClick={() => setActiveTab('search')}
           className={`flex items-center justify-center gap-2 py-3 text-xs font-black uppercase border-2 transition-all ${
