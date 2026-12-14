@@ -127,12 +127,13 @@ LyricDrop/
 │   └── robots.txt         # Crawler rules
 ├── src/
 │   ├── components/
+│   │   ├── Header.tsx
 │   │   ├── LRCEntryPanel.tsx
-│   │   ├── LyricsSelector.tsx
+│   │   ├── LandingPage.tsx
 │   │   ├── LyricsSelector.tsx
 │   │   ├── PreviewPlayer.tsx
-│   │   ├── StyleCustomizer.tsx
-│   │   └── LyricsSelector.tsx
+│   │   ├── SEO.tsx
+│   │   └── StyleCustomizer.tsx
 │   ├── utils/
 │   │   ├── lrcParser.ts
 │   │   └── canvasRenderer.ts
