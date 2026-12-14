@@ -1,132 +1,173 @@
 <div align="center">
-  <img src="https://i.ibb.co/27fb01np/file-000000005e1c720b981dc4f09b414281.png" alt="LyricDrop Logo" width="120" />
-  <h1>LyricDrop</h1>
-  <p><strong>Turn timestamped lyrics into creator-ready videos and lyric slides instantly.</strong></p>
-  
-  <p>
-    <a href="https://lyric-drop.vercel.app"><strong>Live Demo</strong></a>
-  </p>
+
+<img src="https://raw.githubusercontent.com/s-inbarasan/LyricDrop/main/public/og-image.jpg" alt="LyricDrop visual preview" width="100%" />
+
+# LyricDrop
+
+**Turn timestamped lyrics into short videos and image slides — right in your browser.**
+
+[Live editor](https://lyric-drop.vercel.app) · [Source code](https://github.com/s-inbarasan/LyricDrop)
+
 </div>
 
 ---
 
-## Overview
+## What it does
 
-LyricDrop is a browser-based creative tool designed for music producers, content creators, and fans. It solves the tedious process of formatting and generating lyric videos or slideshows. With LyricDrop, you can easily paste timestamped lyrics or upload an LRC file and instantly convert them into a stylized, animated sequence — right in your browser.
+LyricDrop is a browser-based lyric-video and lyric-slide editor. It takes timestamped lyrics, turns them into an editable timeline, and renders the selected lines as animated video frames or individual images.
 
-## Features
+The workflow is built for short-form content: choose a section of a song, tune the visual style, preview the result, then export it in a format suited to the destination platform.
 
-- **LRCLIB Lyric Search**: Find timestamped lyrics automatically without leaving the app.
-- **Upload LRC Files**: Bring your own perfectly synced lyric timings.
-- **Paste Timestamped Lyrics**: Support for raw LRC text input.
-- **Automatic Parsing**: Instantly converts standard timings into a timeline.
-- **BRAT-Inspired Typography**: High-contrast, bold visual stylings that grab attention.
-- **Dynamic Layout Engine**: Renders perfectly aligned text based on timestamps.
-- **MP4 Export**: Export your generated sequence as a smooth 60FPS video using our local render engine.
-- **PNG & ZIP Export**: Export individual lyric slides or download them all at once.
-- **Multiple Aspect Ratios**: Choose between 1:1, 9:16, or 16:9 for various social platforms.
-- **Mobile Support**: Works entirely on your phone or desktop.
-- **Browser-Based Workflow**: All processing (including video rendering) happens securely on your device.
-- **Real-Time Preview**: Instantly preview your lyric slides.
+## Start with lyrics
 
-## How It Works
+There are three ways to bring lyrics into the editor:
 
-1. **Search Lyrics** OR **Upload LRC** OR **Paste Lyrics** into the editor.
-2. **Timeline Generation** occurs instantly, letting you choose your start and end segments.
-3. **Preview** the generated slides in real-time.
-4. **Customization** lets you select the visual style, typography, and aspect ratios.
-5. **Export** to MP4, a ZIP of PNG frames, or save an individual frame to your device.
+- **Search with LRCLIB** — look up synced lyrics through the LRCLIB service when a matching entry is available.
+- **Upload an LRC file** — import an existing timestamped lyric file.
+- **Paste LRC text** — enter or edit timestamped lines directly.
 
-## Installation
+The LRC parser reads metadata tags and timestamps, supports multiple timestamps on one line, sorts lyric entries chronologically and reports lines it cannot interpret.
 
-To run LyricDrop locally:
+## Build the sequence
+
+Once the lyrics are loaded, the editor lets you:
+
+- Select a continuous time range or choose individual lines.
+- Edit lyric text while retaining its timestamp.
+- Inspect parsing warnings and missing timestamps.
+- Preview the selected sequence before exporting.
+- Work with a short clip segment; the current selection interface has a 60-second limit.
+
+## Make it yours
+
+The style controls include:
+
+- Background and text colours.
+- Font family, weight and size.
+- Text alignment, uppercase and letter spacing.
+- Line spacing and animation style.
+- Output aspect ratios: **9:16**, **16:9**, **1:1** and **4:5**.
+- Preset looks including BRAT Green, Onyx Black, Snow White and Cyberpunk.
+
+The canvas renderer adapts text size and line layout to the selected canvas dimensions so longer lines are less likely to overflow.
+
+## Preview and export
+
+The preview workspace has two creation modes:
+
+| Mode | Output |
+| --- | --- |
+| Video | Animated lyric sequence exported as MP4 |
+| Images | Individual lyric slides, with PNG and ZIP export options |
+
+Video rendering is performed in the browser using canvas frame rendering and MP4 muxing. Image exports are generated from the same canvas rendering pipeline. Export performance depends on the browser, device memory, selected resolution, frame rate and clip duration.
+
+## How to use it
+
+1. Open the [LyricDrop editor](https://lyric-drop.vercel.app).
+2. Search for synced lyrics, upload an `.lrc` file or paste timestamped text.
+3. Review the parsed timeline and correct any warnings.
+4. Select a range or individual lyric lines.
+5. Choose video or image mode.
+6. Adjust typography, colour, animation and aspect ratio.
+7. Preview the sequence and export the result.
+
+## Technology
+
+| Area | Technology |
+| --- | --- |
+| UI | React 19, TypeScript |
+| Build tool | Vite 6 |
+| Styling | Tailwind CSS |
+| Routing | React Router |
+| Animation and icons | Motion, Lucide React |
+| LRC parsing | Custom TypeScript parser |
+| Frame rendering | HTML Canvas 2D |
+| Video output | mp4-muxer |
+| Image archive | JSZip |
+| Lyrics lookup | LRCLIB public API |
+
+## Run locally
+
+### Requirements
+
+- Node.js
+- npm
+- A modern browser with Canvas and the browser APIs required by the export flow
+
+### Install and start
 
 ```bash
-# Clone the repository
-git clone https://github.com/your-username/lyricdrop.git
-
-# Navigate into the project directory
-cd lyricdrop
-
-# Install dependencies
+git clone https://github.com/s-inbarasan/LyricDrop.git
+cd LyricDrop
 npm install
-```
-
-## Development
-
-To start the local development server:
-
-```bash
 npm run dev
 ```
 
-The app will become available on port `3000`. Hot module replacement is disabled by default for cleaner development workflows in specific environments.
+Open [http://localhost:3000](http://localhost:3000).
 
-## Production Build
+### Commands
 
-To build the application for production:
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Starts Vite on port 3000 |
+| `npm run build` | Creates the production build in `dist/` |
+| `npm run preview` | Previews the production build |
+| `npm run lint` | Runs TypeScript validation |
+| `npm run clean` | Removes generated build output |
 
-```bash
-npm run build
+## Project structure
+
+```text
+LyricDrop/
+├── public/
+│   ├── og-image.jpg       # Social preview image
+│   ├── favicon.*          # Browser and app icons
+│   ├── site.webmanifest   # Web app metadata
+│   └── robots.txt         # Crawler rules
+├── src/
+│   ├── components/
+│   │   ├── LRCEntryPanel.tsx
+│   │   ├── LyricsSelector.tsx
+│   │   ├── LyricsSelector.tsx
+│   │   ├── PreviewPlayer.tsx
+│   │   ├── StyleCustomizer.tsx
+│   │   └── LyricsSelector.tsx
+│   ├── utils/
+│   │   ├── lrcParser.ts
+│   │   └── canvasRenderer.ts
+│   ├── App.tsx
+│   ├── main.tsx
+│   └── types.ts
+├── assets/                # Supporting project assets
+├── index.html             # SEO and social metadata
+├── vite.config.ts
+└── vercel.json            # SPA rewrite for Vercel
 ```
 
-This commands optimizes the assets, compiles the TypeScript, and bundles and minifies the application logic into the `dist/` directory.
+## Privacy and external services
 
-## Deployment
+The editor's lyric parsing, timeline selection, preview and rendering run in the browser. Lyric search is an external request to LRCLIB, so search queries are sent to that service. No application account or application database is required by the current editor flow.
 
-LyricDrop is ready to be deployed to Vercel with zero additional configuration. 
+Exporting a video can use substantial browser memory and CPU. For long or high-resolution clips, reduce the clip duration or export settings if the browser becomes unresponsive.
 
-1. Push your repository to GitHub.
-2. Import the repository in [Vercel](https://vercel.com).
-3. The built-in `vercel.json` ensures all internal routing resolves to the application index.
-4. Deploy the project. The default Build Command (`npm run build`) and Output Directory (`dist`) are fully compatible.
+## Documentation
 
-## Project Structure
+- [Architecture and rendering flow](./ARCHITECTURE.md)
+- [Environment configuration](./ENVIRONMENT.md)
+- [Deployment notes](./DEPLOYMENT.md)
+- [Contributing](./CONTRIBUTING.md)
+- [Security policy](./SECURITY.md)
+- [Code of conduct](./CODE_OF_CONDUCT.md)
 
-- `src/components/`: The core React UI components.
-- `src/utils/`: Parsing utilities (`lrcParser.ts`), timeline generation, and export logic (`exportUtils.ts`).
-- `src/assets/`: Styling logic.
-- `public/`: Output assets like favicons, open graph images, and deployment configurations (`sitemap.xml`, `robots.txt`).
-- `vercel.json`: Handles deployment rewrite semantics.
+## Licensing note
 
-## Tech Stack
+The repository currently contains an MIT `LICENSE` file while some source files carry Apache-2.0 SPDX headers. These notices are inconsistent. The project owner should resolve the intended project-wide licensing before treating this repository as a clean open-source release. This README does not attempt to override either notice.
 
-- **React 18+ (Vite)**
-- **TypeScript**
-- **Tailwind CSS** (for styling and layouts)
-- **Lucide React** (icons)
-- **html2canvas** (for frame extraction)
-- **FFmpeg WebAssembly** (`@ffmpeg/ffmpeg`) (for client-side MP4 encoding)
+---
 
-## Performance
+<div align="center">
 
-- **Export Optimization**: Frame capture processes are heavily pipelined.
-- **Browser-Based Rendering**: Heavy video compilation is offloaded to FFmpeg's WebAssembly core, running entirely in browser memory. 
-- **Mobile Optimization**: CSS optimizations reduce reflows to ensure smooth device previews.
-- **Initial Load Time**: Assets are aggressively minimized to maintain quick initial page loads. 
+Made by **Inbarasan**
 
-## Roadmap
-
-- Extended typography and visual styles.
-- Support for complex text-level syncing (karaoke).
-- Integrations with audio playback tracking.
-
-## FAQ
-
-**Q: Do I need to host a server?**
-A: No, all functionality is entirely statically rendered and processed on the client device.
-
-**Q: Why does my MP4 export take time?**
-A: We leverage FFmpeg WebAssembly to render the MP4 directly on your device. Depending on your CPU and the length of the track, rendering can take up to a few minutes. 
-
-## Contributing
-
-We welcome contributions from the community. Please check out [CONTRIBUTING.md](./CONTRIBUTING.md) for detailed guidelines. By participating, you are expected to uphold the [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md).
-
-## License
-
-This project is licensed under the [MIT License](./LICENSE).
-
-## Author
-
-Created as a seamless toolkit for modern creators. 
+</div>
