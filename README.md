@@ -6,7 +6,7 @@
 
 **Turn timestamped lyrics into short videos and image slides — right in your browser.**
 
-[Live editor](https://lyric-drop.vercel.app) · [Source code](https://github.com/s-inbarasan/LyricDrop)
+[Live editor](https://lyric-drop.vercel.app) · [Source code](https://github.com/s-inbarasan/LyricDrop) · [Portfolio](https://cook-inbarasan.vercel.app/)
 
 </div>
 
@@ -161,14 +161,16 @@ Exporting a video can use substantial browser memory and CPU. For long or high-r
 - [Security policy](./SECURITY.md)
 - [Code of conduct](./CODE_OF_CONDUCT.md)
 
-## Licensing note
+## License
 
-The repository currently contains an MIT `LICENSE` file while some source files carry Apache-2.0 SPDX headers. These notices are inconsistent. The project owner should resolve the intended project-wide licensing before treating this repository as a clean open-source release. This README does not attempt to override either notice.
+The repository uses the MIT License. The project source-file SPDX headers have been aligned with the root [LICENSE](./LICENSE) file.
 
 ---
 
 <div align="center">
 
-Made by **Inbarasan**
+Made by **Inbarasan** · [Portfolio](https://cook-inbarasan.vercel.app/)
+
+<a href="https://buymeacoffee.com/inbarasan"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="48" /></a>
 
 </div>
